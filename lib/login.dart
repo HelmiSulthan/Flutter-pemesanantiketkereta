@@ -1,6 +1,6 @@
+// login.dart (SEDIKIT PERUBAHAN)
 import 'package:flutter/material.dart';
 import 'home.dart';
- 
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -10,7 +10,20 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  bool isLogin = true; 
+  bool isLogin = true;
+  // PENAMBAHAN: Controller untuk mengambil data dari TextField
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+
+  // PENAMBAHAN: Membersihkan controller saat widget tidak digunakan lagi
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +32,8 @@ class _LoginScreenState extends State<LoginScreen> {
         centerTitle: true,
         title: Text(
           isLogin ? 'KERETA KENCANA' : 'Daftar Akun',
-          style: TextStyle(color: Colors.white),),
+          style: TextStyle(color: Colors.white),
+        ),
         backgroundColor: Colors.blueAccent,
       ),
       body: Center(
@@ -31,6 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
               Icon(Icons.train, size: 80, color: Colors.blueAccent),
               SizedBox(height: 40),
               TextField(
+                controller: _emailController, // DIHUBUNGKAN
                 decoration: InputDecoration(
                   labelText: 'Email',
                   border: OutlineInputBorder(),
@@ -39,9 +54,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
               ),
               SizedBox(height: 15),
-              
-
               TextField(
+                controller: _passwordController, // DIHUBUNGKAN
                 obscureText: true,
                 decoration: InputDecoration(
                   labelText: 'Kata Sandi',
@@ -52,6 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
               if (!isLogin) ...[
                 SizedBox(height: 15),
                 TextField(
+                  controller: _confirmPasswordController, // DIHUBUNGKAN
                   obscureText: true,
                   decoration: InputDecoration(
                     labelText: 'Konfirmasi Kata Sandi',
@@ -61,9 +76,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ],
               SizedBox(height: 30),
-              
               ElevatedButton(
                 onPressed: () {
+                  // Di sini bisa ditambahkan validasi
+                  // Contoh: if (_emailController.text.isNotEmpty && _passwordController.text.isNotEmpty)
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -87,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   isLogin
                       ? 'Belum punya akun? Daftar sekarang'
                       : 'Sudah punya akun? Masuk',
-                  style:TextStyle(color: Colors.blueAccent),
+                  style: TextStyle(color: Colors.blueAccent),
                 ),
               ),
             ],
